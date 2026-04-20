@@ -1,0 +1,168 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void invertirString (), esPalindroma(), formatoFecha (), factoresPrimNum (), mostCalendario (), cambiarBase(), calcularMCD ();
+
+int main () {
+    int opc;
+    cout << "7) Inversa de un string\n8) String palindromo o no\n9) Visualizar fecha formato DD/MM/YY\n10) Factores primos de un nro. natural\n11) Calendario con dias y letras\n12) Cambio de base\n13) Calcular MCD entre dos nros.\n\nIngrese opcion: " << endl;
+    cin >> opc;
+    switch (opc) {
+        case 7:
+            invertirString();
+            break;
+        case 8:
+            esPalindroma();
+            break;
+        case 9:
+            formatoFecha();
+            break;
+        case 10:
+            factoresPrimNum();
+            break;
+        case 11:
+            mostCalendario();
+            break;
+        case 12:
+            cambiarBase();
+            break;
+        case 13:
+            calcularMCD();
+            break;
+        default:
+            cout << "\nLa opción ingresada es inválida." << endl;
+            break;
+    }
+    return 0;
+}
+
+void invertirString () {
+    string original, invertida = "";
+    cout << "Ingrese una cadena: ";
+    cin >> original;
+    for (int i = original.length() - 1; i >= 0; i--) {
+        invertida += original[i];
+    }
+    cout << "Cadena invertida: " << invertida << endl;
+}
+
+void esPalindroma () {
+    string palabra;
+    bool esPalindromo = true;
+    cout << "Ingrese una palabra: ";
+    cin >> palabra;
+    int len = palabra.length();
+    for (int i = 0; i < len / 2; i++) {
+        if (palabra[i] != palabra[len-1-i]) {
+            esPalindromo = false;
+            break;
+        }
+    }
+    cout << (
+        (esPalindromo) ? "La palabra ingresada SI es palindroma." 
+        : "La palabra ingresada NO es palindroma."
+    ) << endl;
+}
+
+void formatoFecha () {
+    int dia, mes, anio;
+    cout << "Ingrese dia: "; cin >> dia;
+    cout << "Ingrese mes: "; cin >> mes;
+    cout << "Ingrese anio: "; cin >> anio;
+    int anioCorto = anio % 100;
+    cout << "Fecha: " << dia << "/" << mes << "/" << anioCorto << endl;
+}
+
+void factoresPrimNum () {
+    int n;
+    cout << "Ingrese un número entero positivo: "; cin >> n;
+    cout << "Factores primos: ";
+    for (int i = 2; i <= n; i++) {
+        while (n % i == 0) {
+            cout << i << " ";
+            n /= i;
+        }
+    }
+    cout << endl;
+}
+
+
+// Verifica si el año es bisiesto
+bool esBisiesto(int anio) {
+    return (anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0);
+}
+int obtenerDiaSemana(int dia, int mes, int anio) {
+    if (mes < 3) {
+        mes += 12;
+        anio--;
+    }
+
+    int k = anio % 100;
+    int j = anio / 100;
+
+    int h = (dia + 13 * (mes + 1) / 5 + k + k / 4 + j / 4 + 5 * j) % 7;
+
+    // h = 0 (sábado) ... 6 (viernes) => ajustamos para que 0 = lunes
+    int diaSemana = (h + 5) % 7;
+    return diaSemana;
+}
+void mostCalendario () {
+    int mes, anio;
+    int diasMes[] = {31,28,31,30,31,30,31,31,30,31,30,31};
+
+    cout << "Ingrese mes (1-12): "; cin >> mes;
+    cout << "Ingrese año: "; cin >> anio;
+
+    if (esBisiesto(anio))
+        diasMes[1] = 29;
+    int diaInicio = obtenerDiaSemana(1, mes, anio);
+
+    cout << "L  M  M  J  V  S  D\n";
+
+    // Espacios iniciales
+    for (int i = 0; i < diaInicio; i++)
+        cout << "   ";
+
+    // Imprimir días
+    for (int dia = 1; dia <= diasMes[mes - 1]; dia++) {
+        if (dia < 10)
+            cout << " ";
+        cout << dia << " ";
+
+        if ((dia + diaInicio) % 7 == 0)
+            cout << endl;
+    }
+    cout << endl;
+}
+
+
+void cambiarBase() {
+    int n, b;
+    cout << "Ingrese un número entero positivo: "; cin >> n;
+    cout << "Ingrese la base: "; cin >> b;
+
+    string resultado = "";
+    int original = n;
+
+    while (n > 0) {
+        int resto = n % b;
+        resultado = char(resto + '0') + resultado;
+        n /= b;
+    }
+    cout << "El número " << original << " en base " << b << " es: " << resultado << endl;
+}
+
+void calcularMCD () {
+    int a, b;
+    cout << "Ingrese el primer número: "; cin >> a;
+    cout << "Ingrese el segundo número: "; cin >> b;
+
+    // Algoritmo de Euclides
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout << "El MCD es: " << a << endl;
+}

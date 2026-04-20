@@ -1,0 +1,25 @@
+#include <iostream>
+using namespace std;
+
+int main () {
+    int salariosAltos = 0, salariosMedios = 0, salariosBajos = 0;
+    double salario;
+
+    for (int i = 0; i < 3; i++) {
+        cout << "\nIngrese salario del empleado (" << i + 1 << "): " << endl;
+        cin >> salario;
+
+        if (salario > 300000) {
+            salariosAltos++;
+        } else if (salario >= 100000) {
+            salariosMedios++;
+        } else {
+            salariosBajos++;
+        }
+    }
+
+    cout << "\nSalarios altos: " << salariosAltos << endl;
+    cout << "\nSalarios medios: " << salariosMedios << endl;
+    cout << "\nSalarios bajos: " << salariosBajos << endl;
+    return 0;
+}

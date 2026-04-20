@@ -1,0 +1,125 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// CLASE PADRE
+class EquipoElectronico {
+    protected:
+        string clase;
+        string nombre;
+        
+    public:
+        // Constructor vacío
+        EquipoElectronico (){
+            clase = "";
+            nombre = "";
+        }
+        
+        // Constructor con parámetros
+        EquipoElectronico (string cla, string nom) {
+            clase = cla;
+            nombre = nom;
+        }
+        
+        // Setters
+        void setClase (string cla) { clase = cla; };
+        void setNombre (string nom) { nombre = nom; };
+        
+        // Getters
+        string getClase() { return clase; }
+        string getNombre() { return nombre; }
+        
+        // Método para mostrar los atributos de la clase padre
+        void MostrarDatos_clasNom() {
+            cout << "Clase: " << clase << endl;
+            cout << "Nombre: " << nombre << endl;
+        }
+};
+
+// CLASE HIJA
+class Microscopio : public EquipoElectronico {
+    private:
+    	int lentes;
+    	float altura;
+    	float peso;
+    	float precio;
+        string marca;
+        string color;
+    
+    public:
+        // Constructor vacío
+        Microscopio () : EquipoElectronico() {
+            lentes = 0;
+            altura = 0.0;
+            peso = 0.0;
+            precio = 0.0;
+            marca = "";
+            color = "";
+        }
+	    
+    	// Constructor con parámetros
+    	Microscopio (string cla, string nom, int le, float al, float pe, float pre, string mar, string col) : EquipoElectronico (cla, nom) {
+    		lentes = le;
+    		altura = al;
+    		peso = pe;
+    		precio = pre;
+    		marca = mar;
+    		color = col;
+    	}
+            
+        // Setters
+    	void setLentes (int le) { lentes = le; };
+    	void setAltura (float al) { altura = al; };
+    	void setPeso (float pe) { peso = pe; };
+    	void setPrecio (float pre) { precio = pre; };
+    	void setMarca (string mar) { marca = mar; };
+    	void setColor (string col) { color = col; };
+    	    
+    	// Getters
+     	int getLentes() { return lentes; }
+    	float getAltura() { return altura; }
+    	float getPeso() { return peso; }
+    	float getPrecio() { return precio; }
+    	string getMarca() { return marca; }
+    	string getColor() { return color; }
+            
+        // Método para mostrar los atributos de la clase hija
+    	void MostrarDatos() {
+    		EquipoElectronico::MostrarDatos_clasNom();
+    		cout << "Cantidad de Lentes: " << lentes << endl;
+    		cout << "Altura: " << altura << " cm" << endl;
+    		cout << "Peso: " << peso << " kg" << endl;
+    		cout << "Precio: $" << precio << endl;
+    		cout << "Marca: " << marca << endl;
+    		cout << "Color: " << color << endl;
+        }
+};
+
+int main() {
+    // Primera instancia de objeto: CONSTRUCTOR VACÍO
+    Microscopio objMicro1;
+    objMicro1.MostrarDatos();
+    cout << endl;
+    objMicro1.setClase("Equipo Electrónico");
+    objMicro1.setNombre("Microscopio");
+    objMicro1.setLentes(4);
+    objMicro1.setAltura(27.5);
+    objMicro1.setPeso(2.5);
+    objMicro1.setPrecio(519000.99);
+    objMicro1.setMarca("Francisco Walz");
+    objMicro1.setColor("Blanco");
+    objMicro1.MostrarDatos();
+    cout << endl;
+    
+    // Segunda instancia de objeto: CONSTRUCTOR CON PARÁMETROS
+    Microscopio objMicro2 ("Microscopio", "Equipo Electrónico", 3, 25, 2.1, 450980.50, "Francisco Walz", "Blanco");
+    cout << "Clase: " << objMicro2.getNombre() << endl;
+    cout << "Nombre: " << objMicro2.getClase() << endl;
+    cout << "Cantidad de Lentes: " << objMicro2.getLentes() << endl;
+    cout << "Altura: " << objMicro2.getAltura() << " cm" << endl;
+    cout << "Peso: " << objMicro2.getPeso() << " kg" << endl;
+    cout << "Precio: $" << objMicro2.getPrecio() << endl;
+    cout << "Marca: " << objMicro2.getMarca() << endl;
+    cout << "Color: " << objMicro2.getColor() << endl;
+    return(0);
+}

@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int main () {
+    double tMax, tMin, sumaMax = 0, sumaMin = 0;
+    int dias = 0, errores = 0;
+
+    cout << "\nIngrese temperaturas (maxima minima, 0 0 para terminar): " << endl;
+    cin >> tMax >> tMin;
+
+    while (tMax != 0 || tMin != 0) {
+        if (tMax == 9 || tMin == 9) {
+            errores++;
+        } else {
+            sumaMax += tMax;
+            sumaMin += tMin;
+            dias++;
+        }
+
+        cout << "\nIngrese temperaturas (maxima minima, 0 0 para terminar): " << endl;
+        cin >> tMax >> tMin;
+    }
+
+    if (dias > 0) {
+        cout << "\nTemperatura media maxima: " << sumaMax / dias << endl;
+        cout << "\nTemperatura media minima: " << sumaMin / dias << endl;
+    }
+    cout << "\nNumero de errores (temperatura 9): " << errores << endl;
+    return 0;
+}

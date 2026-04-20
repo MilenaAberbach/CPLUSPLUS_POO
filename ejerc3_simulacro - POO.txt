@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main () {
+    char codigo;
+    double precio, totalA = 0, totalB = 0;
+    int cantidad, cantidadA = 0, cantidadB = 0;
+
+    cout << "\nA: Articulo A\nB: Articulo B\nX: Detener proceso\nCodigo: ";
+    cin >> codigo;
+
+    while (codigo != 'X' && codigo != 'x') {
+        cout << "Ingrese precio unitario: ";
+        cin >> precio;
+        cout << "Ingrese cantidad de articulos: ";
+        cin >> cantidad;
+
+        if (codigo == 'A' || codigo == 'a') {
+            cantidadA += cantidad;
+            totalA += cantidad * precio;
+        } else if (codigo == 'B' || codigo == 'b') {
+            cantidadB += cantidad;
+            totalB += cantidad * precio;
+        }
+
+        cout << "\nA: Articulo A\nB: Articulo B\nX: Salir\nCodigo: ";
+        cin >> codigo;
+    }
+
+    cout << "Total articulos A: " << cantidadA << " | Importe total: " << totalA << endl;
+    cout << "Total articulos B: " << cantidadB << " | Importe total: " << totalB << endl;
+    return 0;
+}

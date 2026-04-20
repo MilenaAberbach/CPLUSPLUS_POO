@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+int main() 
+{
+    string nombreTrabj; // Nombre del trabajador
+    double horasTrabj, tarifHora, salBruto, salNeto, sueldoMen, impuestos;
+    
+    cout << "\nNombre del trabajador: " << endl;
+    cin >> nombreTrabj;
+    cout << "\nHoras trabajadas: " << endl;
+    cin >> horasTrabj;
+    cout << "\nTarifa por hora: " << endl;
+    cin >> tarifHora;
+    
+    // Salario bruto
+    salBruto = (horasTrabj <= 35)
+      ? horasTrabj * tarifHora 
+      : (35 * tarifHora) + ((horasTrabj - 35) * (tarifHora * 1.5));
+    
+    // Sueldo mensual
+    sueldoMen = salBruto * 4.33; // 4.33 = Estimación semanas x mes
+
+    // Cálculo de impuestos
+    impuestos = (sueldoMen > 2000)
+    ? (sueldoMen <= 2220)
+        ? sueldoMen * 0.20
+        : sueldoMen * 0.30
+    : 0;
+
+    // Mostrar resultados
+    cout << "\nNÓMINA SEMANAL\n";
+    cout << "Nombre: " << nombreTrabj << endl;
+    cout << "Salario bruto: " << salBruto << " euros" << endl;
+    cout << "Salario neto: " << salBruto - (impuestos / 4.33) << " euros" << endl;
+    return 0;
+}

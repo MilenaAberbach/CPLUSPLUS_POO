@@ -1,0 +1,208 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main()
+{
+    int opc, numParImp, numDigs, digitos;
+    double A1, B1, C1, A2, B2, C2, max1, max2, min;
+    do {
+        cout << "\n1. Par o impar (1-10) \n2. Dígitos de un número entero\n3. Máximo entre 3 números\n4. Máx y Mín entre 3 números.\n5. Día de la semana a partir de fecha\n6. Día de la semana (día 1 mes actual) y día de la semana (hoy)\n7. Factorial de n números\n8. Números primos del 2 al 100 (incluido)\nOpción: " << endl;
+        cin >> opc;
+        
+        switch(opc) {
+            case 1: // Par o Impar
+                do {
+                    cout << "\nNúmero: " << endl;
+                    cin >> numParImp;
+                    cout << ((numParImp < 1) || (numParImp > 10) 
+                             ? "\nEl número a ingresar no puede ser negativo, mayor a 10 o real.\n" 
+                             : (numParImp % 2 == 0 ? "El número es par.\n" : "El número es impar.\n"));
+
+                } while (numParImp < 1 || numParImp > 10);
+                break;
+            
+            case 2: // Dígitos de un número
+                cout << "\nNúmero 1, 2 y 3: " << endl;
+                cin >> numDigs;
+                digitos = (numDigs == 0) ? 1 : log10(abs(numDigs)) + 1;
+                cout << "\nEl número tiene " << digitos << " dígito(s)." << endl;
+                break;
+            
+            case 3: // Máximo entre tres números
+                do {
+                    cout << "\nIngrese tres números separados por espacio: " << endl;
+                    cin >> A1 >> B1 >> C1;
+                    cout << "\nNúmero 1: " << A1 << " | Número 2: " << B1 << " | Número 3: " << C1 << endl;
+                    
+                    if ((A1 == B1) || (A1 == C1) || (B1 == C1)) {
+                        cout << "\nLos números deben ser distintos." << endl;
+                    } else {
+                        max1 = (A1 > B1) 
+                                     ? ((A1 > C1) ? A1 : C1) 
+                                     : ((B1 > C1) ? B1 : C1);
+                        cout << "\nEl número máximo es: " << max1 << endl;
+                    }
+                } while ((A1 == B1) || (A1 == C1) || (B1 == C1));
+                break;
+            
+            case 4: // Máximo y mínimo entre tres números
+                do {
+                    cout << "\nIngrese tres números separados por espacio: " << endl;
+                    cin >> A2 >> B2 >> C2;
+                    cout << "\nNúmero 1: " << A2 << " | Número 2: " << B2 << " | Número 3: " << C2 << endl;
+                    
+                    if ((A2 == B2) || (A2 == C2) || (B2 == C2)) {
+                        cout << "\nLos números deben ser distintos." << endl;
+                    } else {
+                        max2 = (A2 > B2) 
+                               ? ((A2 > C2) ? A2 : C2) 
+                               : ((B2 > C2) ? B2 : C2);
+                        cout << "\nEl número máximo es: " << max2 << endl;
+                        
+                        min = (A2 < B2) 
+                                     ? ((A2 < C2) ? A2 : C2) 
+                                     : ((B2 < C2) ? B2 : C2);
+                        cout << "\nEl número mínimo es: " << min << endl;
+                    }
+                } while ((A2 == B2) || (A2 == C2) || (B2 == C2));
+                break;
+            
+            case 5: // Día de la semana de fecha seleccionada
+                int dia, mes1, anio1;
+                cout << "\nIngrese un mes (1 = Enero, 2 = Febrero, 3 = Marzo, 4 = Abril, 5 = Mayo, 6 = Junio, 7 = Julio, 8 = Agosto, 9 = Septiembre, 10 = Octubre, 11 = Noviembre, 12 = Diciembre): " << endl;
+                cin >> mes1;
+                cout << "\nIngrese un año: " << endl;
+                cin >> anio1;
+                cout << "\nIngrese un día del mes: " << endl;
+                cin >> dia;
+            
+                if (mes1 < 1 || mes1 > 12) {
+                    cout << "\nEl mes seleccionado es inválido." << endl;
+                    return 0;
+                }
+            
+                int diasM;
+                if (mes1 == 2) {
+                    bool bisiesto2 = (anio1 % 4 == 0 && anio1 % 100 != 0) || (anio1 % 400 == 0);
+                    diasM = bisiesto2 ? 29 : 28;
+                    cout << (bisiesto2 ? "\n\t(Año bisiesto)" : "\n\t(Año NO bisiesto)") << endl;
+                } else if (mes1 == 4 || mes1 == 6 || mes1 == 9 || mes1 == 11) {
+                    diasM = 30;
+                } else {
+                    diasM = 31;
+                }
+                if (dia < 1 || dia > diasM) {
+                    cout << "\nEl día ingresado no es válido para el mes seleccionado." << endl;
+                }
+                
+                int diaSem;
+                diaSem = ((dia - 1) % 7) + 1;
+                cout << "\nEl día " << dia << " del mes " << mes1 << " es: ";
+                switch (diaSem) {
+                    case 1: cout << "Lunes"; break;
+                    case 2: cout << "Martes"; break;
+                    case 3: cout << "Miércoles"; break;
+                    case 4: cout << "Jueves"; break;
+                    case 5: cout << "Viernes"; break;
+                    case 6: cout << "Sábado"; break;
+                    case 7: cout << "Domingo"; break;
+                }
+                cout << endl;
+                break;
+                
+            case 6: // Día de la semana (día 1 mes actual) y día de la semana (hoy)
+                int diaInicio, diaActual, mes, anio;
+                int diasMes;
+            
+                cout << "\nIngrese el número del mes (1 = Enero, 2 = Febrero, 3 = Marzo, 4 = Abril, 5 = Mayo, 6 = Junio, 7 = Julio, 8 = Agosto, 9 = Septiembre, 10 = Octubre, 11 = Noviembre, 12 = Diciembre): " << endl;
+                cin >> mes;
+                cout << "\nIngrese el año: " << endl;
+                cin >> anio;
+                cout << "\nIngrese el número del día de la semana en que comenzó el mes (1 = Lunes, 2 = Martes, 3 = Miércoles, 4 = Jueves, 5 = Viernes, 6 = Sábado, 7 = Domingo): " << endl;
+                cin >> diaInicio;
+                cout << "\nIngrese el día del mes en que estamos hoy: " << endl;
+                cin >> diaActual;
+            
+                if (mes < 1 || mes > 12 || diaInicio < 1 || diaInicio > 7 || diaActual < 1) {
+                    cout << "\nUno (o más) de los datos ingresados no es válido." << endl;
+                }
+
+                if (mes == 2) {
+                    bool bisiesto = (anio % 4 == 0 && anio % 100 != 0) || (anio % 400 == 0);
+                    diasMes = bisiesto ? 29 : 28;
+                    cout << (bisiesto ? "\n\t(Año bisiesto)" : "\n\t(Año NO bisiesto)") << endl;
+                } else if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+                    diasMes = 30;
+                } else {
+                    diasMes = 31;
+                }
+            
+                if (diaActual > diasMes) {
+                    cout << "\nEl día ingresado supera la cantidad de días del mes." << endl;
+                }
+            
+                int diaSemanaHoy;
+                diaSemanaHoy = ((diaInicio + diaActual - 2) % 7) + 1;
+                cout << "\nHoy es: ";
+                switch (diaSemanaHoy) {
+                    case 1: cout << "Lunes"; break;
+                    case 2: cout << "Martes"; break;
+                    case 3: cout << "Miércoles"; break;
+                    case 4: cout << "Jueves"; break;
+                    case 5: cout << "Viernes"; break;
+                    case 6: cout << "Sábado"; break;
+                    case 7: cout << "Domingo"; break;
+                }
+                cout << endl;
+                break;
+            
+            case 7: // Factorial de n números
+                int n, num, factorial;
+                cout << "\nIngrese la cantidad de números a calcular su factorial: " << endl;
+                cin >> n;
+            
+                if (n < 1) {
+                    cout << "\nLa cantidad ingresada es inválida." << endl;
+                    return 0;
+                }
+
+                for (int i = 0; i < n; i++) {
+                    cout << "\n\tIngrese un número: " << endl;
+                    cin >> num;
+
+                    if (num < 0) {
+                        cout << "\n\tNo se puede calcular el factorial de números negativos." << endl;
+                        continue;
+                    }
+
+                    factorial = 1;
+                    for (int j = 1; j <= num; j++) {
+                        factorial *= j;
+                    }
+            
+                    cout << "\n\b\b\b\b\bFactorial de " << num << " es: " << factorial << endl;
+                }
+                break;
+            
+            case 8: // Números primos del 2 al 100 incluido
+                for (int num = 2; num <= 100; num++) {
+                    bool esPrimo = true;
+                    for (int div = 2; div * div <= num; div++) {
+                        if (num % div == 0) {
+                            esPrimo = false;
+                            break;
+                        }
+                    }
+                    if (esPrimo) cout << "\n" << num;
+                }
+                cout << endl;
+                break;
+                
+            default: // La opción del usuario no existe
+                cout << "\nOpción ingresada no válida." << endl;
+                break;
+        }
+    } while (opc < 1 || opc > 8);
+    return 0;
+}

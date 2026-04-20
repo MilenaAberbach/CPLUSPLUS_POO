@@ -1,0 +1,39 @@
+EJERCICIO 6 - POO
+
+#include <iostream>
+using namespace std;
+
+int main () {
+    double precioProd, precio_cDesc;
+    int cantProd;
+    
+    do {
+        cout << "\nPrecio del producto: " << endl;
+        cin >> precioProd;
+        cout << "\nCantidad a comprar: " << endl;
+        cin >> cantProd;
+        
+        if (precioProd <= 0 && cantProd < 1) {
+            cout << "\nAmbos datos ingresados son incorrectos.\n";
+        } else if (precioProd <= 0) {
+            cout << "\nEl precio del producto no puede ser negativo.\n";
+        } else if (cantProd < 1) {
+            cout << "\nIngrese una cantidad de productos válida.\n";
+        }
+    } while ((precioProd <= 0 && cantProd < 1) || precioProd <= 0 || cantProd < 1);
+    
+    if (cantProd > 10) {
+        precio_cDesc = (((precioProd*cantProd) * 20) / 100);
+        cout << "\nSin descuento: " << precioProd * cantProd;
+        cout << "\nDescuento (20%): " << precio_cDesc;
+        cout << "\nTotal A PAGAR con (20%) de descuento: " << (precioProd*cantProd) - precio_cDesc;
+    } else if (cantProd > 5 && cantProd < 11) {
+        precio_cDesc = (((precioProd*cantProd) * 10) / 100);
+        cout << "\nSin descuento: " << precioProd * cantProd;
+        cout << "\nDescuento (10%): " << precio_cDesc;
+        cout << "\nTotal A PAGAR con (10%) de descuento: " << (precioProd*cantProd) - precio_cDesc;
+    } else {
+        cout << "\nTotal A PAGAR (sin descuento): " << precioProd * cantProd;
+    }
+    return 0;
+}

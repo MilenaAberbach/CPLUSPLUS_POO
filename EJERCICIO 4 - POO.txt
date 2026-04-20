@@ -1,0 +1,30 @@
+EJERCICIO 4 - POO
+
+#include <iostream>
+using namespace std;
+
+int main () {
+    int notaUsuario;
+    do {
+        do {
+            cout << "\nRangos de nota / Calificación:\n9-10 = A \n8-9 = B \n7-8 = C \n6-7 = D \n0-5 = F \nIngrese un número para convertirlo a una calificación de letras: ";
+            cin >> notaUsuario;
+            if (notaUsuario < 0 || notaUsuario > 10) {
+                cout << "\nEl número ingresado no es válido.\n";
+            } else {
+                if (notaUsuario > 8 && notaUsuario < 11) {
+                    cout << "\nLa calificación del usuario es A\n";
+                } else if (notaUsuario > 7 && notaUsuario < 9) {
+                    cout << "\nLa calificación del usuario es B\n";
+                } else if (notaUsuario > 6 && notaUsuario < 8) {
+                     cout << "\nLa calificación del usuario es C\n";
+                } else if (notaUsuario > 5 && notaUsuario < 7) {
+                     cout << "\nLa calificación del usuario es D\n";
+                } else {
+                     cout << "\nLa calificación del usuario es F\n";
+                }
+            }
+        } while (notaUsuario < 0 || notaUsuario > 10);
+    } while (notaUsuario < 0 || notaUsuario > 10);
+    return 0;
+}

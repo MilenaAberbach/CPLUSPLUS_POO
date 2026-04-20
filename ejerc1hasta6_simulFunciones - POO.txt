@@ -1,0 +1,164 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+const int FILAS = 10;
+const int COLUMNAS = 26;
+
+void digito (), redondeo (), area (), numMayor(), sumarHastaNum (), centrarChar ();
+
+int main () {
+    int opc;
+    cout << "1) Digito está entre 0 y 9\n2) Redondeo de un número real\n3) Área de una figura\n4) Mayor entre dos números\n5) Suma de nros. naturales hasta n\n6) Situar caracter en el centro de la pantalla\n\nIngrese opcion: " << endl;
+    cin >> opc;
+    switch (opc) {
+        case 1:
+            digito();
+            break;
+        case 2:
+            redondeo();
+            break;
+        case 3:
+            area();
+            break;
+           
+        case 4:
+            numMayor();
+            break;
+           
+        case 5:
+            sumarHastaNum();
+            break;
+        
+        case 6:
+            centrarChar();
+            break;
+           
+        default:
+            cout << "\nLa opción ingresada es inválida." << endl;
+            break;
+    }
+    return 0;
+}
+
+void digito () {
+    char c;
+    cout << "\nIngrese un dígito/caracter: " << endl; cin >> c;
+    cout << "\nDígito/caracter ingresado: " << c << endl;
+    cout << ((c >= '0' && c <= '9') ? "\nEl caracter ingresado SÍ está entre 0 y 9." : "\nEl caracter ingresado NO está entre 0 y 9.");
+}
+
+void redondeo () {
+    double num;
+    int cantDec;
+    cout << "\nNumero (real): " << endl; cin >> num;
+    cout << "\nCantidad de decimales: " << endl; cin >> cantDec;
+    const double multipc = pow(10.0, cantDec);
+    cout << "\nRedondeo de (" << num << "): " << round(num * multipc) / multipc;
+}
+
+void area () {
+    int opcArea;
+    cout << "1) Círculo\n2) Cuadrado\n3) Rectángulo\n4) Triángulo\n\nIngrese opción: " << endl;
+    cin >> opcArea;
+   
+    switch (opcArea) {
+        case 1:
+            double radio;
+            do {
+                if (radio > 0) {
+                    cout << "Radio: " << endl; cin >> radio;
+                    cout << "Área del círculo: " << M_PI * pow(radio,2) << endl;
+                } else {
+                    cout << "El radio no puede ser menor o igual a 0." << endl;
+                    break;
+                }
+            } while (radio <= 0);
+            break;
+        case 2:
+            double lado;
+            do {
+                if (lado > 0) {
+                    cout << "Lado: " << endl; cin >> lado;
+                    cout << "Área del cuadrado: " << pow(lado,2) << endl;
+                } else {
+                    cout << "La medida del lado debe ser mayor a 0." << endl;
+                    break;
+                }
+            } while (lado <= 0);
+            break;
+        case 3:
+            double b, h;
+            do {
+                if (((b > 0) && (h > 0))) {
+                    cout << "Ingrese base y altura (separar con espacios): " << endl; cin >> b >> h;
+                    cout << "Área del rectángulo: " << b*h << endl;
+                } else {
+                    cout << "La base y la altura deben ser mayor a 0." << endl;
+                    break;
+                }
+            } while (((b <= 0) || (h <= 0)));
+            break;
+        case 4:
+            double b2, h2;
+            do {
+                if (((b2 > 0) && (h2 > 0))) {
+                    cout << "Ingrese base y altura (separar con espacios): " << endl; cin >> b2 >> h2;
+                    cout << "Área del triángulo: " << (b2*h2)/2 << endl;
+                } else {
+                    cout << "La base y la altura deben ser mayor a 0." << endl;
+                    break;
+                }
+            } while (((b2 <= 0) || (h2 <= 0)));
+            break;
+        default:
+            cout << "La opción ingresada es inválida." << endl;
+            break;
+    }
+}
+
+void numMayor () {
+    double n1, n2, max;
+    cout << "Ingrese dos números (separados por espacio): " << endl;
+    cin >> n1 >> n2;
+    max = (n1 > n2) ? n1 : n2;
+    cout << "El número más grande es: " << max << endl;
+}
+
+void sumarHastaNum () {
+    int n, acum;
+    cout << "Ingrese un numero natural: "; cin >> n;
+    cout << "\nSuma de todos los numeros naturales hasta (" << n << ") incluido: ";
+    for (int i = 1; i < n+1; i++) {
+        acum += i;
+    }
+    cout << acum << endl;
+}
+
+void centrarChar () {
+    char c;
+    cout << "Ingrese un caracter: "; cin >> c;
+    int x = COLUMNAS/2, y = FILAS/2;
+    string tecla;
+    do {
+        for (int i = 0; i < FILAS; ++i) {
+            for (int j = 0; j < COLUMNAS; ++j) {
+                if (i == y && j == x)
+                    cout << c;
+                else
+                    cout << '.';
+            }
+            cout << endl;
+        }
+        cout << "\n--------------------------" << endl;
+        cout << "Mover con A (arriba), B (abajo), I (izquierda), D (derecha), F (fin): ";
+        cin >> tecla;
+        
+        (tecla == "A" || tecla == "a") ? ((y > 0) ? y-- : 0)
+        : (tecla == "B" || tecla == "b") ? ((y < FILAS - 1) ? y++ : 0)
+        : (tecla == "I" || tecla == "i") ? ((x > 0) ? x-- : 0)
+        : (tecla == "D" || tecla == "d") ? ((x < COLUMNAS - 1) ? x++ : 0)
+        : 0;
+    } while (tecla != "F" && tecla != "f");
+    cout << "Programa terminado." << endl;
+}

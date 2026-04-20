@@ -1,0 +1,264 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+// Ejercicio 1
+void cargar (float[], float[], int, int);
+void mostrar (float[], float[], int, int);
+void suma (float[], float[], int, int);
+
+// Ejercicio 2
+const int max1 = 5, max2 = 4;
+void ceros (float[max1], float[max2]);
+void resta (float[max1], float[max2]);
+
+// Ejercicio 3
+void verificVecsSime (float[], float[], int, int);
+
+// Ejercicio 4
+void numsPrimos (int[], int);
+
+// Ejercicio 5
+void transponerMatriz(int [][3], int);
+
+// Ejercicio 6
+void puntosSilla(float [][3], int, int);
+
+// Ejercicio 7
+void cuadradoMagico();
+
+int main () {
+    int opc;
+    cout << "Opción: " << endl; cin >> opc;
+    switch (opc) {
+        case 1:
+            float vec1[5], vec2[4];
+            cargar(vec1, vec2, 5, 4);
+            mostrar(vec1, vec2, 5, 4);
+            suma(vec1, vec2, 5, 4);
+            break;
+        case 2:
+            float v1[max1], v2[max2];
+            cargar(v1, v2, max1, max2);
+            mostrar(v1, v2, max1, max2);
+            ceros(v1, v2);
+            resta(v1, v2);
+            break;
+        case 3: {
+            float vecSime[5] = {2, 4, 5, 4, 2};
+            float vecNoSime[6] = {3, 7, 4, 4, 7, 3};
+            mostrar(vecSime, vecNoSime, 5, 6);
+            verificVecsSime(vecSime, vecNoSime, 5, 6);
+            break;
+        }
+        case 4: {
+            int vecPrimos[100];
+            numsPrimos(vecPrimos, 100);
+            break;
+        }
+        case 5: {
+            int mat[3][3] = {
+                                {1, 2, 3},
+                                {4, 5, 6},
+                                {7, 8, 9},
+                            };
+            transponerMatriz(mat, 3);
+            break;
+        }
+        case 6: {
+            float mat[3][3] = {
+                                {1, 5, 4},
+                                {0.1, 3, 6},
+                                {0.002, 1, 2},
+                              };
+            puntosSilla(mat, 3, 3);
+            break;
+        }  
+        case 7: {
+            cuadradoMagico();
+            break;
+        }
+        default:
+            cout << "La opción ingresada es inválida." << endl;
+            break;
+    }
+    return 0;
+}
+
+void cargar (float v1[], float v2[], int e1, int e2) {
+   for (int i = 0; i < e1; i++) {
+       cout << "Vector1 - Valor dentro del índice (" << i << "): ";
+       cin >> v1[i];
+   }
+   for (int j = 0; j < e2; j++) {
+       cout << "Vector2 - Valor dentro del índice (" << j << "): ";
+       cin >> v2[j];
+   }
+}
+void mostrar (float v1[], float v2[], int e1, int e2) {
+    cout << "Vector 1: ";
+    for (int i = 0; i < e1; i++) {
+        cout << v1[i] << " | ";
+    }
+    cout << "\nVector 2: ";
+    for (int j = 0; j < e2; j++) {
+        cout << v2[j] << " | ";
+    }
+}
+void suma (float v1[], float v2[], int e1, int e2) {
+    float acum1, acum2, c;
+    for (int i = 0; i < e1; i++) {
+        acum1 += v1[i];
+    }
+    for (int j = 0; j < e2; j++) {
+        acum2 += v2[j];
+    }
+    c = acum1 + acum2;
+    cout  << "\nResultado de la suma entre los 2 vectores: " << c << endl;
+}
+void ceros (float v1[max1], float v2[max2]) {
+    cout << "\nCeros Vector1: ";
+    for (int i = 0; i < max1; i++) {
+        cout << ((v1[i] != 0) ? 0 : v1[i]);
+    }
+    cout << "\nCeros Vector2: ";
+    for (int j = 0; j < max2; j++) {
+        cout << ((v2[j] != 0) ? 0 : v2[j]);
+    }
+}
+void resta (float v1[max1], float v2[max2]) {
+    float acum1, acum2, c;
+    for (int i = 0; i < max1; i++) {
+        acum1 += v1[i];
+    }
+    for (int j = 0; j < max2; j++) {
+        acum2 += v2[j];
+    }
+    c = acum1 - acum2;
+    cout  << "\nResultado de la resta entre los 2 vectores: " << c << endl;
+}
+void verificVecsSime (float v1[], float v2[], int e1, int e2) {
+    bool sim1 = true, sim2 = true;
+    /* Se inicializan dos variables booleanas en true. Asumimos que los
+       vectores son simétricos hasta que se pruebe lo contrario.
+    */
+   
+    for (int i = 0; i < e1 / 2; i++) { // Hasta la mitad del vector
+        if (v1[i] != v1[e1 - 1 - i]) {
+            /* Compara el elemento de la posición i con el
+               elemento del final: v1[e1 - 1 - i]
+            */
+            sim1 = false;
+            /* Si en algún momento esos valores no coinciden
+               se interrumpe el bucle.
+            */
+            break;
+        }
+    }
+    // Mismo proceso para el vector 2...
+    for (int i = 0; i < e2 / 2; i++) {
+        if (v2[i] != v2[e2 - 1 - i]) {
+            sim2 = false;
+            break;
+        }
+    }
+    cout << (sim1 ? "\nEl Vector1 ES SIMÉTRICO." : "\nEl Vector1 NO ES SIMÉTRICO.");
+    cout << (sim2 ? "\nEl Vector2 ES SIMÉTRICO." : "\nEl Vector1 NO ES SIMÉTRICO.");
+}
+void numsPrimos (int v[], int e) {
+    int cantidad = 0;
+    int numero = 2;
+    // cantidad: primos que se han encontrado hasta ahora.
+    // numero: número actual es primo o no (empezamos desde 2).
+    while (cantidad < 100) {
+        bool esPrimo = true;
+        for (int i = 2; i * i <= numero; ++i) {
+            if (numero % i == 0) {
+                esPrimo = false;
+                break;
+            }
+        }
+        if (esPrimo) {
+            v[cantidad] = numero;
+            cantidad++;
+        }
+        numero++;
+    }
+    cout << "\nLos primeros 100 numeros primos son:\n";
+    for (int i = 0; i < 100; ++i) {
+        cout << v[i] << " ";
+        if ((i + 1) % 10 == 0) cout << "\n";
+    }
+}
+
+void transponerMatriz(int matriz[][3], int n) {
+    cout << "\nMatríz NO TRANSPUESTA: " << endl;
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            cout << matriz[i][j] << " ";
+        cout << endl;
+    }
+    cout << "\nMatríz TRANSPUESTA: " << endl;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            int temp = matriz[i][j];
+            matriz[i][j] = matriz[j][i];
+            matriz[j][i] = temp;
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            cout << matriz[i][j] << " ";
+        cout << endl;
+    }
+}
+void puntosSilla(float m[][3], int f, int c) {
+    for (int i = 0; i < f; i++) {
+        int colMin = 0;
+        for (int j = 1; j < c; j++) {
+            if (m[i][j] < m[i][colMin])
+                colMin = j;
+        }
+        float valor = m[i][colMin];
+        bool esMaxCol = true;
+        for (int k = 0; k < f; k++) {
+            if (m[k][colMin] > valor) {
+                esMaxCol = false;
+                break;
+            }
+        }
+        if (esMaxCol) {
+            cout << "Punto de silla: (" << valor << ") encontrado en la posición [" << i << "," << colMin << "]" << endl;
+        }
+    }
+}
+void cuadradoMagico() {
+    int tam;
+    cout << "Ingrese un número impar entre 1 y 11 (incluidos ambos): ";
+    cin >> tam;
+    if (tam % 2 == 0 || tam > 11) {
+        cout << "El número debe ser impar y menor o igual a 11." << endl;
+        return;
+    }
+    int cuadrado[11][11] = {0};
+    int fila = 0;
+    int columna = tam / 2;
+    for (int numero = 1; numero <= tam * tam; numero++) {
+        cuadrado[fila][columna] = numero;
+        int filaSiguiente = (fila - 1 + tam) % tam;
+        int columnaSiguiente = (columna + 1) % tam;
+        if (cuadrado[filaSiguiente][columnaSiguiente] != 0) {
+            fila = (fila + 1) % tam;
+        } else {
+            fila = filaSiguiente;
+            columna = columnaSiguiente;
+        }
+    }
+    // Mostrar el cuadrado mágico
+    for (int f = 0; f < tam; f++) {
+        for (int c = 0; c < tam; c++)
+            cout << setw(4) << cuadrado[f][c];
+        cout << endl;
+    }
+}

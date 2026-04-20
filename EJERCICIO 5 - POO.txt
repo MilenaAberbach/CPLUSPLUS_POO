@@ -1,0 +1,58 @@
+EJERCICIO 5 - POO
+
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main () {
+    double radio, lado, base, altura;
+    int opc;
+    
+    do {
+        do {
+            do {
+                cout << "\n1. Área de un círculo \n2. Área de un cuadrado \n3. Área de un triángulo \n4. Salir \nIngresar opción: ";
+                cin >> opc;
+                if (opc < 1 || opc > 4) {
+                    cout << "\nLa opción ingresada no es válida.\n";
+                }
+            } while (opc < 1 || opc > 4);
+
+            switch (opc) {
+                case 1:
+                    do {
+                        if (radio > 0) {
+                            cout << "\nRadio: " << endl;
+                            cin >> radio;
+                            cout << "Área del circulo: " << M_PI * pow(radio,2);
+                        } else {
+			    cout << "\nEl radio no puede ser menor a 1.\n";
+                            break;
+			}
+                    } while (radio < 1);
+                    break;
+                
+                case 2:
+                    cout << "\nLado del cuadrado: " << endl;
+                    cin >> lado;
+                    cout << "Área del cuadrado: " << pow(lado,2);
+                    break;
+                
+                case 3:
+                    cout << "\nBase del triángulo: " << endl;
+                    cin >> base;
+                    cout << "\nAltura del triángulo: " << endl;
+                    cin >> altura;
+                    cout << "Área del triángulo: " << ((base * altura)/2);
+                    break;
+                
+                case 4:
+                    cout << "\nSaliendo del programa...\n";
+                    break;
+            }
+            break;
+        } while (opc < 1 || opc > 4);
+        break;
+    } while (opc < 1 || opc > 4);
+    return 0;
+}

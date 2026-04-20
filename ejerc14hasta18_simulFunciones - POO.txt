@@ -1,0 +1,111 @@
+#include <iostream>
+#include <cmath>
+#include <string>
+using namespace std;
+
+void invertirNum (), calcSerie (), sumaProgGeom (), areaTria (), conv_romArab ();
+
+int main () {
+    int opc;
+    cout << "14) Inversa de un nro.\n15) Calcular serie\n16) Suma de progresion geometrica (dos nros.)\n17) Area del triangulo\n18) Nro. romano a arabigo\n\nIngrese opcion: " << endl;
+    cin >> opc;
+    switch (opc) {
+        case 14:
+            invertirNum();
+            break;
+        case 15:
+            calcSerie();
+            break;
+        case 16:
+            sumaProgGeom();
+            break;
+        case 17:
+            areaTria();
+            break;
+        case 18:
+            conv_romArab();
+            break;
+        default:
+            cout << "\nLa opción ingresada es inválida." << endl;
+            break;
+    }
+    return 0;
+}
+
+void invertirNum() {
+    int num, inverso;
+    cout << "Ingrese un numero: "; cin >> num;
+    while (num > 0) {
+        inverso = inverso * 10 + num % 10;
+        num /= 10;
+    }
+    cout << "Inverso: " << inverso << endl;
+}
+
+void calcSerie () {
+    int n;
+    cout << "Ingrese un número n: "; cin >> n;
+
+    int resultado = (n * (n + 1) * (2 * n + 1)) / 6;;
+    cout << "Suma de cuadrados hasta " << n << " es: ";
+    cout << resultado << endl;
+}
+
+void sumaProgGeom () {
+    int x, n, suma;
+    cout << "Ingrese valor de x: "; cin >> x;
+    cout << "Ingrese valor de n: "; cin >> n;
+
+    for (int i = 0; i <= n; i++) {
+        suma += pow(x, i);
+    }
+    cout << "Suma de la progresion geometrica: " << suma << endl;
+}
+
+void areaTria () {
+    double a, b, c;
+    cout << "Ingrese los tres lados del triangulo: ";
+    cin >> a >> b >> c;
+    double p = (a + b + c) / 2;
+    double res = sqrt(p * (p - a) * (p - b) * (p - c));
+    cout << "Area del triangulo: " << res << endl;
+}
+
+
+int valorRomano(char c) {
+    switch (c) {
+        case 'M': return 1000;
+        case 'D': return 500;
+        case 'C': return 100;
+        case 'L': return 50;
+        case 'X': return 10;
+        case 'V': return 5;
+        case 'I': return 1;
+        default: return 0;
+    }
+}
+int romanoAArabigo(string romano) {
+    int total = 0;
+    int anterior = 0;
+
+    for (int i = romano.length() - 1; i >= 0; i--) {
+        int valor = valorRomano(romano[i]);
+        if (valor < anterior)
+            total -= valor;
+        else
+            total += valor;
+        anterior = valor;
+    }
+    return total;
+}
+void conv_romArab() {
+    string entrada;
+    cout << "Ingrese un numero romano (hasta 10 caracteres): ";
+    cin >> entrada;
+    cout << "Equiv. arabigo: " << romanoAArabigo(entrada) << endl;
+
+    // Pruebas sugeridas
+    cout << "LXXXVI: " << romanoAArabigo("LXXXVI") << endl;
+    cout << "CCCXIX: " << romanoAArabigo("CCCXIX") << endl;
+    cout << "MCCLIV: " << romanoAArabigo("MCCLIV") << endl;
+}
